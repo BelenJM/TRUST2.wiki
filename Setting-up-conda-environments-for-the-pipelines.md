@@ -1,8 +1,7 @@
 I first created a tmp folder in the temporary folder where my conda environments will be saved
 mkdir -p -m 700 /tmp/bmen/.conda/pkgs
 echo mkdir -p -m 700 /tmp/bmen/.conda/pkgs
-# make sure I am the only one who can access the folder and does not disappear in any clean up of the temp folder
-echo "mkdir -p -m 700 /tmp/bmen/.conda/pkgs" >> ~/.bashrc
+echo "mkdir -p -m 700 /tmp/bmen/.conda/pkgs" >> ~/.bashrc # to make sure I am the only one who can access the folder and does not disappear in any clean up of the temp folder
 cat ~/.bashrc
 top -cu bmen
 
