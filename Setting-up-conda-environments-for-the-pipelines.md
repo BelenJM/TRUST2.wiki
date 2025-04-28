@@ -13,6 +13,7 @@ To run grenepipe at Computerome:
 
 
 To run locopipe at Computerome:
+
 1a)  mamba env create -f ../loco-pipe-0.1.0/workflow/envs/loco-pipe.yaml -p ./loco-pipe/locopipe_env_3
 
 (if needed to uninstall any environments, we can do: rm -rf  /home/projects/dp_00007/people/bmen/Sandeel2/loco-pipe/locopipe_env_2 &)
