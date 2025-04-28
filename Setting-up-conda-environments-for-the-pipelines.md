@@ -11,6 +11,7 @@ To run grenepipe at Computerome:
 2) snakemake --use-conda --directory /home/projects/dp_00007/people/bmen/Sandeel2/test3
  
 
+
 To run locopipe at Computerome:
 1a)  mamba env create -f ../loco-pipe-0.1.0/workflow/envs/loco-pipe.yaml -p ./loco-pipe/locopipe_env_3
 
