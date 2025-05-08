@@ -27,4 +27,10 @@ To run locopipe at Computerome:
 3. bash $SOFTWARE_DIR/loco-pipe/toyfish/prepare.sh
 
 4. snakemake   --use-conda   --conda-frontend mamba   --directory $SOFTWARE_DIR/toyfish   --rerun-triggers mtime   --scheduler greedy   --printshellcmds   --snakefile $SOFTWARE_DIR/workflow/pipelines/loco-pipe.smk   --cores 40 -n
+(4b.) If the executor cluster-generic needs to be used within snakemake, first need to run this command:
+conda install snakemake-executor-plugin-cluster-generic # already with the environment activated
+# https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/cluster-generic.html
+
+and then it is possible to run
+--cluster-generic-submit-cmd "qsub -A dp_00007 -V -N {rule}.{jobid} -l nodes=1:ppn=40,mem=175,walltime=50:00:00 -e logs/{jobid}_snakemake.err -o logs/{jobid}_snakemake.log"
 
