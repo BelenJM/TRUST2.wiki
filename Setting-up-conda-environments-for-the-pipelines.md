@@ -14,7 +14,10 @@ If the executor cluster-generic needs to be used within snakemake, first need to
 conda install snakemake-executor-plugin-cluster-generic # already with the environment activated
 # https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/cluster-generic.html
 
-and then it is possible to run
+and then it is possible to run the executor type (in our case, pbs-torque) defining a script within the profile folder:
+
+snakemake --use-conda --conda-frontend mamba --directory /home/projects/dp_00007/people/bmen/Sandeel2/test6 --rerun-triggers mtime --scheduler greedy --printshellcmds --snakefile /home/projects/dp_00007/people/bmen/loco-pipe-0.1.0/workflow/pipelines/loco-pipe.smk --profile /home/projects/dp_00007/people/bmen/loco-pipe-0.1.0/workflow/profiles/pbs-torque/ --cores 40 &> >(tee snakemake13052025.out)
+
 --cluster-generic-submit-cmd "qsub -A dp_00007 -V -N {rule}.{jobid} -l nodes=1:ppn=40,mem=175,walltime=50:00:00 -e logs/{jobid}_snakemake.err -o logs/{jobid}_snakemake.log"
 
 
