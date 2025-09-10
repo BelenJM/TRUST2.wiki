@@ -43,17 +43,11 @@ Otherwise, if the file does NOT have a header, use this:
 
 ## Calculate missing data per individual:
 
-`N_SITES=`cat /home/projects/dp_00007/people/bmen/Sandeel2/test4/angsd/snp_calling_global/combined.subsetted.beagle | tail -n +2 | wc -l``
+`N_SITES=$(cat /home/projects/dp_00007/people/bmen/Sandeel2/NorthSea_2/angsd/snp_calling_global/combined.subsetted.beagle | tail -n +2 | wc -l)`
 
-`cat /home/projects/dp_00007/people/bmen/Sandeel2/test4/angsd/snp_calling_global/combined.subsetted.beagle | tail -n +2 | perl /home/projects/dp_00007/apps/Scripts/call_geno.pl --skip 3 | cut -f 4- | awk '{ for(i=1;i<=NF; i++){ if($i==-1)x[i]++} } END{ for(i=1;i<=NF; i++) print i"\t"x[i] }' | paste /home/projects/dp_00007/people/bmen/Sandeel2/test4/docs/ALL.labels - | awk -v N_SITESawk="$N_SITES" '{print "\t""\t"*100/N_SITESawk}' | awk '{split(,b,"-"); print b[1]"\t"}' > /home/projects/dp_00007/people/bmen/Sandeel2/test4/scripts_results/all.GL-MissingData.txt`
+`cat /home/projects/dp_00007/people/bmen/Sandeel2/test4/angsd/snp_calling_global/combined.subsetted.beagle | tail -n +2 | perl /home/projects/dp_00007/apps/Scripts/call_geno.pl --skip 3 | cut -f 4- | awk '{ for(i=1;i<=NF; i++){ if($i==-1)x[i]++} } END{ for(i=1;i<=NF; i++) print i"\t"x[i] }' | paste /home/projects/dp_00007/people/bmen/Sandeel2/test4/docs/ALL.labels - | awk -v N_SITESawk="$N_SITES" '{print "\t""\t"*100/N_SITESawk}' | awk '{split($1,b,"-"); print b[1]"\t"}' > /home/projects/dp_00007/people/bmen/Sandeel2/test4/scripts_results/all.GL-MissingData.txt`
 
 ##### Note: Call_geno.pl: to calculate missing data. This is the command to obtain a file with a line per individual. I run it over the subsetted beagle file.
-
-## Create a list of missing data:
-
-`N_SITES=`zcat /home/projects/dp_00007/people/geopac/Analyses/Turbot/Turbot_ANGSD/BSG_Turbot--AllSamples_Ind30_SNPs.beagle.gz | tail -n +2 | wc -l``
-`zcat /home/projects/dp_00007/people/geopac/Analyses/Turbot/Turbot_ANGSD/BSG_Turbot--AllSamples_Ind30_SNPs.beagle.gz | tail -n +2 | perl /home/projects/dp_00007/apps/Scripts/call_geno.pl --skip 3 | cut -f 4- | awk '{ for(i=1;i<=NF; i++){ if($i==-1)x[i]++} } END{ for(i=1;i<=NF; i++) print i"\t"x[i] }' | paste /home/projects/dp_00007/people/geopac/Analyses/Turbot/Turbot_Lists/BSG_Turbot--AllSamples.labels - | awk -v N_SITESawk="$N_SITES" '{print "\t""\t"*100/N_SITESawk}' | awk '{split(,b,"-"); print b[1]"\t"}' > /home/projects/dp_00007/people/geopac/Analyses/Turbot/Turbot_Stats/BSG_Turbot--AllSamples_Ind30_SNPs.GL-MissingData.txt`
-`
 
 ## TO be checked
 Create the average coverage per sample: I modified the following script https://github.com/LuciaRT/code-bees/blob/master/calculate-average-coverage-per-individual.py 
