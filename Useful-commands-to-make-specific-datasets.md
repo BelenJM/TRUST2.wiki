@@ -1,5 +1,7 @@
 ## Create a list of samples per population:
 
+See below ALL and change the specific locations as I see there is an error with the split (,a...). I corrected the ALL.etc
+
 Iceland:
 `awk '{split(,a,"/"); print a[11]}' Iceland_bamlist.txt | awk '{split(,b,"."); print b[1]}' > Iceland.labels`
 
@@ -13,7 +15,7 @@ Faroe Islands:
 `awk '{split(,a,"/"); print a[11]}' FaroeIslands_bamlist.txt | awk '{split(,b,"."); print b[1]}' > FaroeIslands.labels`
 
 ALL:
-`awk '{split(,a,"/"); print a[11]}' bamlist.txt | awk '{split(,b,"."); print b[1]}' > ALL.labels`
+`awk -F'/' '{split($NF,b,"."); print b[1]}' bamlist.txt > ALL.labels`
 
 
 ## Calculate the coverage per individual, using the counts:
@@ -22,7 +24,17 @@ ALL:
 
 Note: use below if file has a header:
 
-`zcat /home/projects/dp_00007/people/bmen/Sandeel2/test4/angsd/snp_calling_global/merged.counts.gz | tail -n +2 | gawk ' {for (i=1;i<=NF;i++){a[i]+=$i;++count[i]}} END{ for(i=1;i<=NF;i++){print a[i]/count[i]}}' | paste /home/projects/dp_00007/people/bmen/Sandeel2/test4/docs/ALL.labels - | awk '{split(,b,"-"); print b[1]"\t"}' > /home/projects/dp_00007/people/bmen/Sandeel2/test4/scripts_results/all.GL-RealCoverage.txt`
+`zcat /home/projects/dp_00007/people/bmen/Sandeel2/test4/angsd/snp_calling_global/merged.counts.gz | tail -n +2 | gawk ' {for (i=1;i<=NF;i++){a[i]+=$i;++count[i]}} END{ for(i=1;i<=NF;i++){print a[i]/count[i]}}' | paste /home/projects/dp_00007/people/bmen/Sandeel2/test4/docs/ALL.labels - | awk '{split($1,b,"-"); print b[1]"\t"}' > /home/projects/dp_00007/people/bmen/Sandeel2/test4/scripts_results/all.GL-RealCoverage.txt`
+
+Or a bit more fancy:
+
+`zcat /home/projects/dp_00007/people/bmen/Sandeel2/NorthSea_2/angsd/snp_calling_global/merged.counts.gz \`
+  `| tail -n +2 \`
+  `| gawk '{ for (i=1;i<=NF;i++){ a[i]+=$i; count[i]++ } }`
+         `END { for(i=1;i<=NF;i++){ printf "%.6f\n", a[i]/count[i] } }' \`
+  `| paste /home/projects/dp_00007/people/bmen/Sandeel2/NorthSea_2/docs/ALL.labels - \`
+  `| awk -F'\t' '{ split(,b,"-"); print b[1] "\t"  }' \`
+  `> /home/projects/dp_00007/people/bmen/Sandeel2/NorthSea_2/scripts_results/all.GL-RealCoverage.txt`
 
 Otherwise, if the file does NOT have a header, use this:
 
